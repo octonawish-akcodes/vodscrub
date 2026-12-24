@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vodscrub"
+version = "0.1.0"
+description = "Find and remove copyrighted music from stream VODs before you upload, without losing your voice."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "Abhishek Kumar" }]
+keywords = ["streaming", "vod", "copyright", "content-id", "dmca", "music-detection", "ffmpeg", "obs"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Sound/Audio :: Analysis",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.1",
+  "torchlibrosa>=0.1.0",
+]
+
+[project.optional-dependencies]
+separate = ["demucs>=4.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+vodscrub = "vodscrub.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/octonawish-akcodes/vodscrub"
+Issues = "https://github.com/octonawish-akcodes/vodscrub/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vodscrub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

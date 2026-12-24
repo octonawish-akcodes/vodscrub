@@ -1,0 +1,10 @@
+vodscrub includes or downloads third-party work:
+
+- src/vodscrub/model.py re-implements the CNN14 (DecisionLevelMax) network from
+  PANNs by Qiuqiang Kong et al., https://github.com/qiuqiangkong/audioset_tagging_cnn
+  (MIT License, Copyright (c) 2020 Qiuqiang Kong). The pretrained weights are
+  downloaded at runtime from the authors' Zenodo record 3987831.
+- AudioSet class labels (class_labels_indices.csv) are downloaded at runtime from
+  Google's AudioSet release, licensed CC BY 4.0.
+- `--mode separate` uses Demucs by Meta AI, https://github.com/facebookresearch/demucs
+  (MIT License); its model weights are downloaded by Demucs on first use.
